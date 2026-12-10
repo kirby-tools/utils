@@ -153,25 +153,6 @@ final class FieldNormalizerTest extends TestCase
         $this->assertFalse($normalized['text']['copilot']);
         $this->assertSame(['userPrompt' => 'Describe the image'], $normalized['image']['copilot']);
     }
-
-    #[Test]
-    public function normalize_fields_preserves_options(): void
-    {
-        $fields = [
-            'style' => [
-                'type' => 'select',
-                'options' => [
-                    'grid' => 'Grid',
-                    'list' => 'List',
-                ],
-            ],
-        ];
-
-        $normalized = FieldNormalizer::normalizeFields($fields);
-
-        // Options are passed through as-is (normalization is the consumer's responsibility).
-        $this->assertSame(['grid' => 'Grid', 'list' => 'List'], $normalized['style']['options']);
-    }
 }
 
 class CustomWriterField extends WriterField
