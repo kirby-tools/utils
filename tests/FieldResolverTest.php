@@ -23,6 +23,8 @@ final class FieldResolverTest extends TestCase
                 'pages/test' => [
                     'title' => 'Test',
                     'fields' => [
+                        'title' => ['type' => 'text'],
+                        'slug' => ['type' => 'text'],
                         'text' => ['type' => 'text'],
                         'description' => ['type' => 'textarea'],
                         'metaTitle' => ['type' => 'text'],
