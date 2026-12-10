@@ -1,6 +1,6 @@
 # Kirby Tools Utils
 
-Shared utility classes for [Kirby Tools plugins](https://kirby.tools). This package provides common model and field resolution logic used across multiple plugins to avoid ambiguous class resolution when multiple plugins are installed together.
+Shared utility classes for [Kirby Tools plugins](https://kirby.tools). This package provides common field resolution logic used across multiple plugins to avoid ambiguous class resolution when multiple plugins are installed together.
 
 ## Requirements
 
@@ -22,13 +22,6 @@ use KirbyTools\Utils\FieldResolver;
 ```
 
 ## Classes
-
-### `ModelResolver`
-
-Resolves Kirby CMS models from different identifier formats:
-
-- **`resolveFromId`**: Resolves a model from a model ID (e.g., `site`, `page-id`, `file-id`)
-- **`resolveFromPath`**: Resolves a model from a Panel view path (e.g., `site`, `pages/xxx`, `pages/xxx/files/yyy`)
 
 ### `FieldResolver`
 
