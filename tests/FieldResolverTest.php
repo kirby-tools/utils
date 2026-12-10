@@ -109,6 +109,24 @@ final class FieldResolverTest extends TestCase
     }
 
     #[Test]
+    public function disables_a_field_that_is_not_translatable_in_a_secondary_language(): void
+    {
+        $this->app = $this->app->clone([
+            'languages' => [
+                ['code' => 'en', 'default' => true],
+                ['code' => 'de']
+            ]
+        ]);
+        $this->app->setCurrentLanguage('de');
+        $this->app->impersonate('kirby');
+
+        $fields = FieldResolver::resolveModelFields($this->app->page('test-page'));
+
+        $this->assertTrue($fields['sku']['disabled']);
+        $this->assertFalse($fields['text']['disabled']);
+    }
+
+    #[Test]
     public function resolves_files_pages_and_users_to_their_picker_types(): void
     {
         $fields = FieldResolver::resolveModelFields($this->app->page('test-page'));

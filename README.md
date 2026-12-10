@@ -27,7 +27,7 @@ use KirbyTools\Utils\FieldResolver;
 
 Resolves blueprint fields from Kirby models:
 
-- **`resolveModelFields`**: Creates a Kirby Form from the model's blueprint fields and returns the exported field properties (excluding `title`, `slug`, and field values), keyed by the lowercased field name. Custom blueprint keys such as `copilot` are not exported; read them from `$model->blueprint()->fields()`, whose keys keep the field name's casing
+- **`resolveModelFields`**: Creates a Kirby Form from the model's blueprint fields and returns the props they send to the Panel (excluding `title`, `slug`, and field values), keyed by the lowercased field name. A field is `disabled` when the current user may not update the model or the field is not translatable in the current language. Custom blueprint keys such as `copilot` are not among them; read them from `$model->blueprint()->fields()`, whose keys keep the field name's casing
 
 ### `FieldNormalizer`
 
